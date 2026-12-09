@@ -1,0 +1,53 @@
+{
+  "classification": "synthetic_unverified",
+  "pipeline_summary": {
+    "source_rows": 7,
+    "canonical_properties": 5,
+    "rejected_rows": 1,
+    "conflicts": 1,
+    "rag_chunks": 5
+  },
+  "sources": [
+    {
+      "source_name": "example_croatian_register",
+      "kind": "csv",
+      "rows_seen": 3,
+      "canonical_winners": 1,
+      "rejected": 1
+    },
+    {
+      "source_name": "example_german_register",
+      "kind": "json",
+      "rows_seen": 2,
+      "canonical_winners": 2,
+      "rejected": 0
+    },
+    {
+      "source_name": "example_partner_feed",
+      "kind": "html",
+      "rows_seen": 2,
+      "canonical_winners": 2,
+      "rejected": 0
+    }
+  ],
+  "canonical_by_country": {
+    "DE": 2,
+    "FR": 1,
+    "HR": 2
+  },
+  "conflicts": [
+    {
+      "record_key": "bcbe6adf312574741c1c",
+      "previous_source": "example_croatian_register",
+      "incoming_source": "example_partner_feed",
+      "winner_source": "example_partner_feed",
+      "resolution": "incoming_newer",
+      "differences": {
+        "price_eur": [
+          "125000.00",
+          "127500.00"
+        ]
+      }
+    }
+  ]
+}

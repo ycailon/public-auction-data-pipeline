@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cross-source price discrepancy • provenance" viewBox="0 0 940 500">
+<rect width="940" height="500" rx="20" fill="#101d2d"/>
+<rect x="24" y="24" width="892" height="4" rx="2" fill="#36c0aa"/>
+<text x="40" y="74" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#f0f5fd">Cross-source price discrepancy • provenance</text>
+<text x="40" y="101" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="600" fill="#aabdd1">FICTIONAL INPUTS • VERIFIED OFFLINE PYTHON OUTPUT • NO REAL PROPERTY DATA</text>
+<rect x="40" y="125" width="860" height="104" rx="12" fill="#20344d"/>
+<text x="58" y="158" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#aabdd1">Property key: bcbe6adf312574741c1c</text>
+<text x="58" y="192" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#edb96a">Previous: EUR 125000.00</text>
+<text x="475" y="192" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#37d2aa">Incoming: EUR 127500.00</text>
+<text x="58" y="219" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#e4edf7">Winner: example_partner_feed</text>
+<text x="40" y="433" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#aabdd1">Differences require source review; newest observation is selected, not legally verified.</text>
+<text x="40" y="476" text-anchor="start" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#aabdd1">Synthetic demonstration only • Not a source of property or legal verification</text>
+</svg>

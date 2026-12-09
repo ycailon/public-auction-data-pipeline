@@ -1,32 +1,56 @@
 # Multi-Source Public Auction Data Pipeline
 
-**Independent portfolio demonstration** | Python / ETL / EU-localized data parsing / data quality / provenance / RAG-ready exports
+**Python ETL · European locale normalization · Data quality · Provenance · SQLite · RAG-ready exports**
 
-This is a runnable, offline proof of work inspired by the engineering challenge of harmonizing public auction listings across countries and source formats. **It is an independent synthetic demonstration, not commissioned by or endorsed by a real auction platform or property-data provider.** All property identifiers, URLs, and listings are fictional.
+An **independent, offline and entirely synthetic** portfolio demonstration of a data-engineering challenge: combining inconsistent source feeds into a traceable analytical dataset without silently discarding rejected rows or cross-source disagreements.
 
-## Problem being demonstrated
+> **Not real auction intelligence.** All properties, cadastral references, listing URLs, prices and sources are fictional. This is not a real registry integration, legal verification service, live scraper, or deployed cloud system.
 
-Cross-border auction information arrives in country-specific formats, changing field names, inconsistent monetary/date conventions, and potentially conflicting revisions. Downstream intelligence should never silently collapse these disagreements or lose the origin of a record.
+## What a client would use this for
+
+A property-data analyst or an operations team can receive feeds in different formats and conventions. One price may appear as `125.000,00`, another as `125,000.00`; a later partner record may contradict the original. This project illustrates the controls needed before building search, reporting, or AI-assisted research on top of those feeds.
+
+**Portfolio walkthrough:** [Case study](docs/case-study.md) · [Data contract](docs/data-contract.md) · [Local verification](docs/local-testing.md) · [Legal/source boundaries](docs/source-quality-and-legal.md).
+
+![Data-quality metrics from verified synthetic example](docs/assets/auction-pipeline-overview.svg)
+
+| Question | Implemented approach |
+| --- | --- |
+| Can I normalize CSV, JSON and HTML sources? | Fixture-specific mappings and parsers, with locale-aware date and monetary formatting |
+| Which of two different values is current? | Observation instants normalized to UTC; newer observation wins; ties keep first-seen |
+| Can a rejected or contradictory record be traced? | Rejected-row reasons and conflict records with both sources, timestamps and chosen winner |
+| Is the output fit for downstream reporting? | Curated CSV, a replaceable SQLite snapshot, source-aware JSONL snippets and an output summary |
+| Can I verify the example without any cloud account? | Python standard library tests and byte-for-byte regenerated synthetic visuals |
+
+## Pipeline architecture
 
 ```mermaid
 flowchart LR
-    A[CSV: Croatian-format feed] --> D[Per-source mappings]
-    B[JSON: German-format feed] --> D
-    C[HTML: Fictional partner cards] --> D
-    D --> E[Schema and locale normalization]
-    E --> F{Valid?}
-    F -->|No| G[Rejected with reason]
-    F -->|Yes| H[Country + cadastre key]
-    H --> I[Conflict detection and freshness rule]
-    I --> J[SQLite + normalized CSV]
-    I --> K[RAG-ready text chunks with citations]
+    A[Croatian CSV fixture] --> D[Per-source field mapping]
+    B[German JSON fixture] --> D
+    C[Fictional HTML cards] --> D
+    D --> E[Strict locale + UTC normalization]
+    E --> F{Valid row?}
+    F -->|No| G[Rejected-row audit]
+    F -->|Yes| H[Country + cadastral key]
+    H --> I[Conflict record + newest observation]
+    I --> J[Staged snapshot validation]
+    J --> K[SQLite + CSV + provenance JSONL]
+    K --> L[Synthetic portfolio reporting]
 ```
 
-## Run locally (Python 3.10+, no external dependencies)
+The supported country codes are `HR`, `DE`, `FR`, `IT` and `AT` in this *declared synthetic schema*, not a claim of compliance with every country's property data practices.
+
+## Run the offline demo
+
+**Requirements:** Python 3.10 or newer; no paid service and no third-party Python packages required for the runtime.
+
+macOS/Linux:
 
 ```bash
 PYTHONPATH=src python -m auction_pipeline.cli demo
 PYTHONPATH=src python -m unittest discover -s tests -v
+python scripts/build_portfolio_preview.py --verify
 ```
 
 Windows PowerShell:
@@ -35,41 +59,62 @@ Windows PowerShell:
 $env:PYTHONPATH = 'src'
 python -m auction_pipeline.cli demo
 python -m unittest discover -s tests -v
+python scripts/build_portfolio_preview.py --verify
 ```
 
-This produces `output/normalized.csv`, `output/rejected.jsonl`, `output/conflicts.jsonl`, `output/auctions.sqlite`, `output/rag_chunks.jsonl` and `output/summary.json`.
+The CLI creates or replaces only these managed outputs under `output/`:
 
-## Expected example outcomes
+- `normalized.csv` — five canonical rows in the synthetic fixture.
+- `rejected.jsonl` — one rejected invalid date, with source and reason.
+- `conflicts.jsonl` — one price disagreement, both observations and the selected winner.
+- `auctions.sqlite` — the current canonical snapshot.
+- `rag_chunks.jsonl` — five source-aware, **synthetic/unverified** text chunks, not embeddings or an LLM.
+- `summary.json` — input, canonical, rejection, conflict and snippet counts.
 
-- 7 source rows across three fictional inputs.
-- 1 quarantined bad date.
-- 1 conflicting cross-source price, recorded with both source names.
-- 5 canonical property records, including the newer revision of the conflicted record.
-- 5 RAG-ready **unverified synthetic** text snippets, each retaining source information.
+### Verified synthetic example
 
-## What this demonstrates
+<details>
+<summary>Expected reconciled counts</summary>
 
-| Problem | Implemented response |
-| --- | --- |
-| Changing source fields | Per-source mapping in `fixtures/sources.json` |
-| Localized values | Date and amount normalization, with rejection of malformed values |
-| Multiple languages | Preserve language codes and Unicode source titles |
-| Duplicate properties | Deterministic key based on country and synthetic cadastral reference |
-| Cross-source contradictions | Explicit conflict report and documented newer-observation rule |
-| Traceability | Source name, original ID, example URL, observed-at timestamp |
-| Analytical usability | Curated SQLite table, CSV export, and sample citation-bearing text chunks |
-| Testability | Offline unit tests, including conflicting data and rerun behavior |
+| Metric | Result |
+| --- | ---: |
+| Source rows | 7 |
+| Canonical properties | 5 |
+| Rejected rows | 1 |
+| Reported conflicting changes | 1 |
+| RAG-ready snippets | 5 |
 
-## Explicit scope limits
+The conflict is an event, **not another rejected property**. One newer partner record replaces an earlier source's canonical price. These figures are generated from the checked-in fictional fixtures only.
 
-The HTML parser handles a declared sample card format, not arbitrary production websites. No live scraping, PDF OCR, vector database, LLM integration, cloud deployment or actual legal-verification logic is included. Please see [source quality, legal, and production considerations](docs/source-quality-and-legal.md) before treating this as a blueprint for real registries.
+</details>
 
-## Why I built it this way
+![Input-source and selected-record counts](docs/assets/auction-sources-synthetic.svg)
 
-For auction intelligence, knowing **where a fact came from** matters as much as storing it. I would rather flag a conflicted price or invalid date for review than silently choose an apparently clean answer that can no longer be traced back to a source.
+![Synthetic record conflict with original and incoming prices](docs/assets/auction-conflict-synthetic.svg)
 
-## Possible fixed-scope engagement
+The published [JSON portfolio summary](examples/portfolio_summary.json) and all three SVGs are generated from a **fresh executable pipeline run**, not hand-entered results:
 
-An initial assignment might be to implement one approved live source connector plus normalization, provenance, quality checks, and documented acceptance tests, then expand to more countries after the ingestion contract is stable.
+```bash
+python scripts/build_portfolio_preview.py --verify
+```
 
-**Author:** Ysmael A. Cailon | [GitHub](https://github.com/ycailon)
+To intentionally regenerate the committed example after modifying fixture logic, use `--write` and review the resulting changes. See [local testing](docs/local-testing.md).
+
+## Engineering decisions
+
+1. **Provenance before simplification.** Keep the source, record reference, observation timestamp and URL attached to the selected record.
+2. **Explicit conflicts.** Report differences and winning source; do not pretend a newer source guarantees accuracy.
+3. **Deterministic recency.** Normalize source observation timestamps to UTC before choosing a winner; equal instants keep the first record encountered.
+4. **Conservative numeric parsing.** Require valid thousands groups; for a *single* separator with three trailing digits, interpret it as a thousands separator. This is a defined convention, not automatic country detection. See [data contract](docs/data-contract.md).
+5. **Stage before publish.** Assemble all managed outputs including the SQLite database in temporary storage. Publication attempts restoration after ordinary filesystem write errors; no claim of full crash-atomicity or multiuser transactional behavior.
+6. **No speculative integration claims.** This code does not request external URLs, handle OCR, connect to a vector database, or establish legal authority over listing records.
+
+## Local quality status
+
+The first repository improvement checkpoint was validated on Python 3.13 with **23 local `unittest` cases passing**, plus exact regeneration of four synthetic assets. That is an environment-specific result, not a promise of live-source reliability. Python 3.10–3.12, live sources, real legal-data use, runtime scaling and cloud deployments were not exercised.
+
+## Deliverables and production boundary
+
+The repository demonstrates normalization, provenance, conflicts, quarantine and quality reporting with real executable offline code. A paid client implementation would still need source licensing/permission checks, source-specific adapters, historical versions, access control, independent data validation and monitoring.
+
+**Author:** Ysmael A. Cailon · [GitHub profile](https://github.com/ycailon) · [Case study](docs/case-study.md)
