@@ -1,21 +1,14 @@
-# Publish this demo to a new public GitHub repository
+# Repository maintenance and publication
 
-**Suggested repository name:** `public-auction-data-pipeline`
+This project is already published at <https://github.com/ycailon/public-auction-data-pipeline>. It is not necessary to initialize a new empty repository.
 
-1. On GitHub, create a new **public, empty** repository with the suggested name under `ycailon`. Do **not** initialize with a README, .gitignore or license; this package already includes them.
-2. Extract the provided ZIP file, then open PowerShell in the extracted project root (where `README.md` lives).
-3. Run:
+## Safe maintenance steps
 
-```powershell
-git init -b main
-git add .
-git commit -m "Add multi-source auction data engineering portfolio demo"
-git remote add origin https://github.com/ycailon/public-auction-data-pipeline.git
-git push -u origin main
-```
+1. Create a feature branch from `main`.
+2. Keep all sample property identifiers, URLs and financial amounts fictional; do not add scraped or licensed records without authorization.
+3. Run the offline tests and preview verification commands in [docs/local-testing.md](docs/local-testing.md).
+4. If deliberate changes to the demo alter the resulting counts, run `python scripts/build_portfolio_preview.py --write`, inspect the changed JSON/SVG files, and verify again.
+5. Open a pull request describing changed business rules, data provenance, tests and limitations. Merge only after the checks pass.
+6. Update any external portfolio site copy manually if the project story or visuals change.
 
-4. Verify the visible README, fixtures and tests. You may update the tailored resume's portfolio section once the repository is published.
-
-**Alternatively:** after you create the empty repository, tell ChatGPT its exact `owner/repo` name. The connected GitHub tool can add files to existing repositories.
-
-**Do not treat the sample data as verified real property records.** Read `docs/source-quality-and-legal.md` before adapting it to live sources.
+No GitHub Actions, billing method, hosted cron, live scraping or cloud deployment is needed for this project. Production source licensing and legal due diligence are outside this repository; see [source quality and legal considerations](docs/source-quality-and-legal.md).

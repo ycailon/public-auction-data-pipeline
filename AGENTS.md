@@ -1,14 +1,18 @@
-# Engineering Notes for Coding Agents
+# Engineering notes for coding agents
 
-- Reassess this file at every development checkpoint.
-- Keep this independent synthetic demo distinct from real auction platforms, property registries, and their proprietary systems.
-- Never add scraped real property records or personally identifying data without rights, clearance and user authorization.
-- Don't add CAPTCHA evasion, robots bypasses, or unrestricted crawler code.
-- Preserve provenance, explicit conflict reports and rejected-row reasons.
-- Confirm all country assumptions before expanding locale normalization.
-- For any major change update README, tests, data contract and production-boundary doc.
-- User SQL style: lowercase keywords and leading commas on subsequent select columns.
+- Keep this independent **synthetic and offline** demo distinct from real auction platforms or registries.
+- Do not add private/scraped property data, credentials, CAPTCHA bypasses, unrestricted crawlers, or remote network calls.
+- Preserve CSV/JSON/declarative HTML parsing, current-snapshot SQLite, rejection and conflict reports, `country + cadastre_id` matching, and newer-observation-wins/first-seen-tie rules.
+- Normalize source observation dates to UTC before evaluating freshness. Reject missing or timezone-naive source observations.
+- Treat malformed source manifests and unsafe fixture paths as fatal; reject bad *records* with source and row information.
+- Keep documented EU/US numeric grouping rules strict; never silently discard malformed separators.
+- Run `PYTHONPATH=src python -m unittest discover -s tests -v`, `python scripts/build_portfolio_preview.py --verify` and `python -m compileall -q src tests scripts` before proposing a merge.
+- Changes to fixtures must regenerate and verify all four synthetic portfolio assets; never hand-edit the figures or imply that they're real property information.
+- Never claim production legality, real-time scraping, live AWS, actual RAG/LLM, OCR, or a verified source registry.
+- For SQL contributions, prefer lowercase keywords and leading commas on subsequent selected columns.
+- Document assumptions, security effects, local verification and work not tested.
 
-## Initial checkpoint
-- Offline CSV/JSON/HTML-card demonstration with deterministic snapshot and tests.
-- Real web scraping, OCR, AWS, RAG and vector stores intentionally out of scope.
+## Checkpoint 2026-12-09
+
+- Confirmed local tests for UTC source freshness, strict numeric grouping, safe manifest validation, report provenance and staged snapshot publishing.
+- Entire suite and committed synthetic visuals verified offline without GitHub Actions or paid dependencies.

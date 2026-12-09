@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Auction data pipeline • quality overview" viewBox="0 0 940 460">
+<rect width="940" height="460" rx="20" fill="#101d2d"/>
+<rect x="24" y="24" width="892" height="4" rx="2" fill="#36c0aa"/>
+<text x="40" y="74" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#f0f5fd">Auction data pipeline • quality overview</text>
+<text x="40" y="101" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="600" fill="#aabdd1">FICTIONAL INPUTS • VERIFIED OFFLINE PYTHON OUTPUT • NO REAL PROPERTY DATA</text>
+<rect x="40" y="141" width="166" height="120" rx="12" fill="#20344d"/>
+<text x="55" y="185" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#39bdd5">7</text>
+<text x="55" y="224" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#e4edf7">Source rows</text>
+<rect x="218" y="141" width="166" height="120" rx="12" fill="#20344d"/>
+<text x="233" y="185" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#37d2aa">5</text>
+<text x="233" y="224" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#e4edf7">Canonical</text>
+<rect x="396" y="141" width="166" height="120" rx="12" fill="#20344d"/>
+<text x="411" y="185" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#edb96a">1</text>
+<text x="411" y="224" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#e4edf7">Rejected</text>
+<rect x="574" y="141" width="166" height="120" rx="12" fill="#20344d"/>
+<text x="589" y="185" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#e48a8f">1</text>
+<text x="589" y="224" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#e4edf7">Conflicts</text>
+<rect x="752" y="141" width="166" height="120" rx="12" fill="#20344d"/>
+<text x="767" y="185" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#a8a2ff">5</text>
+<text x="767" y="224" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#e4edf7">RAG snippets</text>
+<text x="40" y="315" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#e4edf7">7 input records across three fictional sources</text>
+<text x="40" y="353" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#aabdd1">Rejects and conflicts are event counts, not independent properties.</text>
+<text x="40" y="390" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#aabdd1">Output: curated SQLite snapshot, CSV, exceptions and sourced text chunks.</text>
+<text x="40" y="436" text-anchor="start" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#aabdd1">Synthetic demonstration only • Not a source of property or legal verification</text>
+</svg>
